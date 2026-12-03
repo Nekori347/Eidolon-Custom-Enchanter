@@ -66,9 +66,8 @@ public final class EidolonCustomEnchanter {
 
     private void onServerStarted(ServerStartedEvent event) {
         SoulEnchanterRecipeInjector.inject(event.getServer().getRecipeManager());
-        com.eidolon_custom_enchanter.debug.SelfCheck.run(event.getServer());
-        event.getServer().getRecipeManager().byKey(SoulEnchanterRecipeInjector.RECIPE_ID)
-                .ifPresentOrElse(com.eidolon_custom_enchanter.debug.SelfCheck::checkRecipe,
-                        () -> LOGGER.error("[SELFCHECK] soul_enchanter recipe is missing"));
+        if (!SoulEnchanterRecipeInjector.hasRecipe(event.getServer().getRecipeManager())) {
+            LOGGER.error("The Soul Enchanter worktable recipe is missing after the initial reload.");
+        }
     }
 }

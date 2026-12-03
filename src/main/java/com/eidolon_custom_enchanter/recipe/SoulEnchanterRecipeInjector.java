@@ -38,6 +38,11 @@ public final class SoulEnchanterRecipeInjector {
     private SoulEnchanterRecipeInjector() {
     }
 
+    /** @return whether the Soul Enchanter recipe is present in {@code manager}. */
+    public static boolean hasRecipe(RecipeManager manager) {
+        return manager.byKey(RECIPE_ID).isPresent();
+    }
+
     /** @return the configured recipe, or {@code null} when the configuration cannot produce a valid one. */
     public static RecipeHolder<WorktableRecipe> build() {
         if (!ConfigValidator.isRecipeValid()) {

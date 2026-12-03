@@ -1,0 +1,65 @@
+Eidolon: Custom Soul Enchanter
+Copyright (C) 2026 Nekori
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, version 3 only.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+details. A copy of the license is in the LICENSE file.
+
+==================================================================================================================
+UPSTREAM ATTRIBUTION
+==================================================================================================================
+
+This mod is an add-on for Eidolon: Repraised and does not work without it.
+
+  Eidolon (original mod)
+    Author  : Elucent
+    Note    : Original design, code and art of the Eidolon mod.
+
+  Eidolon: Repraised (the 1.21.1 port this add-on targets)
+    Author  : Alexthw
+    Source  : https://github.com/Alexthw46/Eidolon-Repraised
+    Version : 0.5.0.9 for Minecraft 1.21.1 / NeoForge
+
+  Eidolon: Custom Soul Enchanter (this add-on)
+    Author  : Nekori
+
+No upstream source code, class files or jar archives are redistributed in this repository. Eidolon: Repraised is
+resolved from its public Maven feed at build time and must be installed by the player at runtime.
+
+------------------------------------------------------------------------------------------------------------------
+ASSETS DERIVED FROM UPSTREAM
+------------------------------------------------------------------------------------------------------------------
+
+  src/main/resources/assets/eidolon_custom_enchanter/textures/gui/soul_enchanter.png
+    A modified version of the Soul Enchanter GUI texture shipped with Eidolon: Repraised. The 176x166 background
+    region is reproduced from the upstream texture with the material slot cleaned and the experience icons made
+    digitless, and it adds a separate copper frame region and ten experience tier icons.
+    Original art: Elucent; port art: Alexthw.
+
+  src/main/resources/icon.png
+    Project icon, drawn for this add-on.
+
+Both are distributed here under the same GPL-3.0-only terms as the rest of this project, on the basis of the
+license declared for Eidolon: Repraised on its distribution page.
+
+------------------------------------------------------------------------------------------------------------------
+LICENSE PROVENANCE NOTE
+------------------------------------------------------------------------------------------------------------------
+
+The upstream project does not ship a LICENSE file in its repository, and the license field inside its published
+jar still reads "All rights reserved", while the Modrinth project page for the same release declares
+GPL-3.0-only. That discrepancy is recorded here rather than silently resolved:
+
+  - Modrinth project page (the channel that distributes the exact 0.5.0.9 artifact)
+      https://modrinth.com/mod/eidolonrepraised  ->  GPL-3.0-only
+  - Jar metadata, META-INF/neoforge.mods.toml of eidolon_repraised-1.21.1-0.5.0.9.jar
+      license = "All rights reserved"
+  - Repository, branch 1.21.1
+      no LICENSE / COPYING / NOTICE file at any path
+
+This add-on therefore follows the GPL-3.0-only grant declared on the distribution page. If you are the rights
+holder of Eidolon or Eidolon: Repraised and that grant does not apply to the files listed above, please open an
+issue on this repository and the derived assets will be removed or replaced.

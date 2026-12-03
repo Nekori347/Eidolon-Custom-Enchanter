@@ -1,0 +1,57 @@
+# Build output
+build/
+out/
+classes/
+*.class
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle/wrapper/gradle-wrapper.jar
+.gradletasknamecache
+build.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+*.launch
+.run/
+.eclipse/
+
+# Local run directories (worlds, logs, crash reports, screenshots)
+runs/
+run/
+logs/
+crash-reports/
+screenshots/
+
+# Release artifacts stay local; the published jar ships through GitHub Releases, not the source tree
+dist/
+
+# Local third party jars; the build now resolves them from public Maven feeds
+libs/
+
+# Working material, reference sources and design assets
+_asset/
+_ref_eidolon/
+
+# Internal development notes, not published
+AI_START.md
+CURRENT.md
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment
+*.log
+*.bak
+*.tmp

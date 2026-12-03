@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.eidolon_custom_enchanter.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SoulEnchanterContainerMixin",
+    "SoulEnchanterMaterialSlotMixin"
+  ],
+  "client": [
+    "client.AbstractContainerScreenAccessor",
+    "client.SoulEnchanterScreenAccessor",
+    "client.SoulEnchanterScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,107 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('runs/server')
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        '${D}{mod_id}' {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { name = 'NeoForged'; url = 'https://maven.neoforged.net/releases' }
+    maven { name = 'BlameJared'; url = 'https://maven.blamejared.com/' }
+    // Eidolon: Repraised is consumed from its public Maven feed, not redistributed here.
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // Eidolon: Repraised - required dependency at compile time and in the dev run; never bundled into the jar
+    implementation "maven.modrinth:eidolonrepraised:${eidolon_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'     : mod_id,
+            'Specification-Vendor'    : mod_authors,
+            'Specification-Version'   : '1',
+            'Implementation-Title'    : project.name,
+            'Implementation-Version'  : project.version,
+            'Implementation-Vendor'   : mod_authors
+        ])
+    }
+}
+
+/**
+ * Keeps every released jar. The build output is disposable, so each delivery is copied to {@code dist/} under its
+ * versioned file name and older versions stay there for comparison and rollback.
+ */
+tasks.register('distJar', Copy) {
+    from jar
+    into layout.projectDirectory.dir('dist')
+}
+
+tasks.named('build') {
+    dependsOn 'distJar'
+}
+
+processResources {
+    inputs.property 'mod_version', project.mod_version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand([
+            mod_id                 : project.mod_id,
+            mod_name               : project.mod_name,
+            mod_version            : project.mod_version,
+            mod_group_id           : project.mod_group_id,
+            mod_authors            : project.mod_authors,
+            mod_license            : project.mod_license,
+            mod_description        : project.mod_description,
+            eidolon_version        : project.eidolon_version,
+            minecraft_version_range: project.minecraft_version_range,
+            neo_version_range      : project.neo_version_range,
+            loader_version_range   : project.loader_version_range
+        ])
+    }
+}

@@ -1,8 +1,9 @@
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="Eidolon: Custom Soul Enchanter">
+</p>
 # 幻梦：自定义灵歌附魔台 | Eidolon: Custom Soul Enchanter
 
 [English](README.md) | **简体中文**
-
-<img src="docs/images/icon.png" alt="Eidolon: Custom Soul Enchanter" width="128" align="right">
 
 本 Mod 为 [幻梦：再颂（Eidolon: Repraised）](https://www.mcmod.cn/class/15864.html) 的附属 Mod，适用于 Minecraft 1.21.1 NeoForge，未对原版幻梦（Eidolon）进行适配。
 
@@ -166,7 +167,7 @@ outerLeft    = "eidolon_repraised:resolute_belt"
 
 - Minecraft 1.21.1
 - NeoForge
-- 前置 Mod：[Eidolon: Repraised](https://github.com/Alexthw46/Eidolon-Repraised) 1.21.1-0.5.0.9 或更高版本
+- 前置 Mod：[Eidolon: Repraised](https://github.com/Alexthw46/Eidolon-Repraised) 0.5.0.1 至 0.5.0.9（含）
 - 支持简体中文及英文
 - 支持游戏内配置
 - 支持单人游戏及多人服务器
@@ -190,38 +191,8 @@ outerLeft    = "eidolon_repraised:resolute_belt"
 
 ## License
 
-本项目以 [GPL-3.0-only](LICENSE) 协议发布，版权归 Nekori 所有。完整协议文本见 [LICENSE](LICENSE)，每次打包也会放进 JAR 内的 `META-INF/LICENSE`。
+本项目采用 [GPL-3.0-only](LICENSE) 协议开源。
 
-### 素材来源与授权链
+灵歌附魔台的 GUI 贴图源自 [幻梦（Eidolon）](https://github.com/Team-Eidolon/eidolon) 与 [幻梦：再颂（Eidolon: Repraised）](https://github.com/Alexthw46/Eidolon-Repraised)，并针对本附属的材料槽及经验消耗界面进行了修改。
 
-本附属使用的灵歌附魔台 GUI 贴图，其底图可追溯到 Elucent 的 Eidolon（BSD 3-Clause），由 Alexthw 的 Eidolon: Repraised 继承并扩充，再由本附属修改：
-
-| 环节 | 作者 | 协议 | 出处 |
-| --- | --- | --- | --- |
-| Eidolon（原版） | Elucent | BSD 3-Clause | [Team-Eidolon/eidolon](https://github.com/Team-Eidolon/eidolon/blob/1.19.x/LICENSE.md)、[CurseForge 许可页](https://www.curseforge.com/minecraft/mc-mods/eidolon/license) |
-| Eidolon: Repraised（1.21.1 移植） | Alexthw | GPL-3.0-only | [Modrinth](https://modrinth.com/mod/eidolonrepraised)、[GitHub](https://github.com/Alexthw46/Eidolon-Repraised) |
-| 本附属（修改） | Nekori | GPL-3.0-only | 本仓库 |
-
-BSD 3-Clause 的完整全文（含版权声明、三项条件与免责声明）见 [LICENSES/BSD-3-Clause-eidolon.txt](LICENSES/BSD-3-Clause-eidolon.txt)，同样会随每次打包进入 JAR 的 `META-INF/LICENSES/`。
-
-### 实际使用的上游素材与本附属改动
-
-`src/main/resources/assets/eidolon_custom_enchanter/textures/gui/soul_enchanter.png`
-
-**取自上游**：`eidolon_repraised-1.21.1-0.5.0.9.jar` 内的 `assets/eidolon_repraised/textures/gui/soul_enchanter.png`。其中 176×166 的容器底图被原样保留——29,216 个像素里有 29,008 个与上游文件逐字节相同（99.29%）；这张底图源自 Elucent，由 Alexthw 继承。Alexthw 的十档经验图标也一并复用。
-
-**本附属的改动**：
-
-1. 位于 x 31..54、y 43..66 的 24×24 材料槽区域（208 个像素）被重绘：原本的灵魂碎片槽位图样改为空白槽位，以便运行时在其上绘制配置指定的材料。
-2. 材料槽外围的红铜边框从底图中裁出，移到 256×256 图集的 (176, 43) 独立区域，以便单独叠加绘制。
-3. 经验图标从按钮条中拆出为独立区域，并复制成十个不含数字的独立图标，各有亮、暗两种版本。
-
-`src/main/resources/icon.png` 为本附属原创绘制的项目图标，不取自上游素材。
-
-本仓库**不重新分发**上游的源码、类文件或 JAR。构建时通过公开 Maven 源解析依赖，运行时尚需玩家自行安装前置 Mod。
-
-**说明一次**：Eidolon: Repraised 发行 JAR 内的协议字段仍写作 "All rights reserved"，且其仓库未附带 LICENSE 文件，与分发页面声明的 GPL-3.0-only 不一致。此处仅作记录，不作为阻塞项；本项目依据上述署名与授权链发布。
-
-署名：Elucent — Eidolon；Alexthw — Eidolon: Repraised；Nekori — Eidolon: Custom Soul Enchanter。
-
-如相关权利持有人认为上述署名或授权有误，请在仓库提交 issue，相关素材将被调整或移除。
+第三方素材署名及授权信息见 [NOTICE](NOTICE)。

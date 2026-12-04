@@ -104,6 +104,7 @@ processResources {
             mod_license            : project.mod_license,
             mod_description        : project.mod_description,
             eidolon_version        : project.eidolon_version,
+            eidolon_version_range  : project.eidolon_version_range,
             minecraft_version_range: project.minecraft_version_range,
             neo_version_range      : project.neo_version_range,
             loader_version_range   : project.loader_version_range

@@ -89,7 +89,8 @@ public final class SoulEnchanterRecipeInjector {
         RecipeHolder<WorktableRecipe> holder = build();
         if (holder == null) {
             EidolonCustomEnchanter.LOGGER.error(
-                    "Soul Enchanter recipe left untouched: at least one outer reagent must be configured.");
+                    "Soul Enchanter recipe left untouched: the recipe configuration is invalid. Check the log for "
+                            + "the specific [eidolon_custom_enchanter] config error and fix it before reloading.");
             return;
         }
 

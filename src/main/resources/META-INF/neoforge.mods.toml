@@ -27,7 +27,7 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "eidolon_repraised"
 type = "required"
-versionRange = "[${eidolon_version},)"
+versionRange = "${eidolon_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 

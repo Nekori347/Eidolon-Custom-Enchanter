@@ -49,7 +49,7 @@ public final class ConfigValidator {
                     cfg.experienceMultiplier.get());
         }
 
-        if (!isRecipeValid()) {
+        if (!hasOuterReagent()) {
             problems("config.eidolon_custom_enchanter.error.recipe_outer_empty",
                     "The Soul Enchanter recipe needs at least one outer reagent, but outerTop, outerRight, "
                             + "outerBottom and outerLeft are all empty.");
@@ -74,8 +74,24 @@ public final class ConfigValidator {
         }
     }
 
-    /** @return whether the recipe can be built, i.e. at least one outer reagent is configured. */
+    /**
+     * @return whether the configured recipe can be built. Empty strings are valid empty slots, but any non empty
+     *         item id that cannot be resolved to an item invalidates the whole recipe, and the outer ring must still
+     *         hold at least one valid material.
+     */
     public static boolean isRecipeValid() {
+        EcConfig cfg = EcConfig.INSTANCE;
+        for (Map.Entry<String, ModConfigSpec.ConfigValue<String>> slot : recipeSlots(cfg)) {
+            String value = slot.getValue().get();
+            if (!value.isEmpty() && EcConfig.recipeItem(slot.getValue()).isEmpty()) {
+                return false;
+            }
+        }
+        return hasOuterReagent();
+    }
+
+    /** @return whether at least one of the four outer ring slots names a non empty item. */
+    private static boolean hasOuterReagent() {
         EcConfig cfg = EcConfig.INSTANCE;
         return !(cfg.outerTop.get().isEmpty() && cfg.outerRight.get().isEmpty()
                 && cfg.outerBottom.get().isEmpty() && cfg.outerLeft.get().isEmpty());

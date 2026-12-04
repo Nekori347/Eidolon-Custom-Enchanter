@@ -2,6 +2,20 @@
 
 本文件记录每个已交付版本的功能变化。每次独立交付递增补丁版本号（0.1.x）。
 
+## v0.1.4
+
+### 简体中文
+
+- 扩展对幻梦：再颂 1.21.1 早期正式版本的支持（0.5.0.1～0.5.0.9）。
+- 完善自定义合成配方的物品 ID 校验，避免无效物品被视为空槽。
+- 更新项目文档及第三方素材授权说明。
+
+### English
+
+- Expanded compatibility with earlier Eidolon: Repraised releases for Minecraft 1.21.1 (0.5.0.1 through 0.5.0.9).
+- Improved custom recipe validation to prevent invalid item IDs from being treated as empty slots.
+- Updated project documentation and third-party asset attribution.
+
 ## 0.1.3 - 2026-12-04
 
 **首次公开发行版本。**

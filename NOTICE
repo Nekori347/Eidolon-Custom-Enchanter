@@ -60,6 +60,29 @@ GPL-3.0-only. That discrepancy is recorded here rather than silently resolved:
   - Repository, branch 1.21.1
       no LICENSE / COPYING / NOTICE file at any path
 
-This add-on therefore follows the GPL-3.0-only grant declared on the distribution page. If you are the rights
-holder of Eidolon or Eidolon: Repraised and that grant does not apply to the files listed above, please open an
-issue on this repository and the derived assets will be removed or replaced.
+Additional findings from the v0.1.3 release audit:
+
+  - The repository has no LICENSE, COPYING or NOTICE file on ANY of its six branches
+    (1.18.1---not-supported, 1.19.2, 1.20.1-Neo, 1.20.1, 1.21.1, elucent), confirmed by walking the full git tree
+    of each branch through the GitHub API. There is therefore no license text to read, only labels.
+  - The repository README says only: "Feel free to reach out if you want to make an addon for this version of
+    Eidolon, but wrapping up the wip stuff take priority on api support and datapack stuff." That is an invitation
+    to contact the maintainer about addons. It is not a grant to modify and redistribute the mod art assets.
+  - The original Eidolon repository (elucent/Eidolon) also ships no LICENSE file, GitHub reports it as
+    NOASSERTION / Other. Its CREDITS.txt is Forge boilerplate and its README is a single sentence.
+  - The CurseForge page could not be checked: it answers 403 to non browser clients, so the LGPL-3.0 label
+    mentioned in earlier notes is unverified.
+
+CONCLUSION OF THE AUDIT
+-----------------------
+No statement was found that explicitly covers modifying and redistributing soul_enchanter.png. What exists is a set
+of mutually contradictory license labels, plus an invitation to discuss addons. This project therefore relies on
+the GPL-3.0-only label declared on the Modrinth page that distributes the exact 0.5.0.9 artifact - the most
+specific and most authoritative statement available - but that reliance is an interpretation, not an explicit
+grant.
+
+Because of this, the v0.1.3 jar is published only on this GitHub repository and is NOT uploaded to Modrinth,
+CurseForge or any other platform until the asset licensing question is settled with the upstream authors.
+
+If you are the rights holder of Eidolon or Eidolon: Repraised and that grant does not apply to the files listed
+above, please open an issue on this repository and the derived assets will be removed or replaced.

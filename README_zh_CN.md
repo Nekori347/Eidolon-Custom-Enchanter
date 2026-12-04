@@ -196,4 +196,8 @@ outerLeft    = "eidolon_repraised:resolute_belt"
 
 `src/main/resources/assets/eidolon_custom_enchanter/textures/gui/soul_enchanter.png` 基于幻梦：再颂的灵歌附魔台 GUI 贴图修改而来，原始美术作者为 Elucent，移植版美术作者为 Alexthw，随本项目一并按 GPL-3.0-only 发布。
 
-上游项目在仓库中未附带 LICENSE 文件，且发行 JAR 内的协议字段仍写作 "All rights reserved"，而其分发页面声明为 GPL-3.0-only。该差异已在 [NOTICE](NOTICE) 中完整记录，本项目依据分发页面声明的授权条款发布。如相关权利持有人认为该授权不适用于上述资源，请在仓库提交 issue，相关资源将被移除或替换。
+上游项目在仓库中未附带 LICENSE 文件（六个分支均无），且发行 JAR 内的协议字段仍写作 "All rights reserved"，而其分发页面声明为 GPL-3.0-only。
+
+**目前没有找到任何明确覆盖 `soul_enchanter.png` 修改与再分发的授权声明**，只存在几处互相冲突的许可标签，以及上游 README 中一句"欢迎联系我制作附属 Mod"的邀请（这不构成对美术资源再分发的授权）。完整核查过程与出处见 [NOTICE](NOTICE)。
+
+因此本项目的 v0.1.3 发行 JAR **仅发布在本 GitHub 仓库**，在资源授权问题与上游作者确认之前，**不会上传至 Modrinth、CurseForge 或其他平台**。如相关权利持有人认为现有授权不适用于上述资源，请在仓库提交 issue，相关资源将被移除或替换。

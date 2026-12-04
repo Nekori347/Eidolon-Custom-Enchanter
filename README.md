@@ -196,4 +196,8 @@ It is an add-on for Eidolon: Repraised. No upstream source code, class files or 
 
 `src/main/resources/assets/eidolon_custom_enchanter/textures/gui/soul_enchanter.png` is a modified version of the Soul Enchanter GUI texture from Eidolon: Repraised — original art by Elucent, port art by Alexthw — and is released with this project under GPL-3.0-only.
 
-The upstream project ships no LICENSE file in its repository, and the license field inside its released jar still reads "All rights reserved", while its distribution page declares GPL-3.0-only. That discrepancy is recorded in full in [NOTICE](NOTICE); this project follows the terms declared on the distribution page. If a rights holder considers that grant not to cover the assets listed above, please open an issue on this repository and they will be removed or replaced.
+The upstream project ships no LICENSE file in its repository (none on any of its six branches), and the license field inside its released jar still reads "All rights reserved", while its distribution page declares GPL-3.0-only.
+
+**No statement was found that explicitly covers modifying and redistributing `soul_enchanter.png`.** What exists is a set of mutually contradictory license labels, plus a sentence in the upstream README inviting people to reach out about addons, which is not a grant to redistribute its art. The full audit, with sources, is in [NOTICE](NOTICE).
+
+Because of this, the v0.1.3 jar is published only on this GitHub repository. It will **not** be uploaded to Modrinth, CurseForge or any other platform until the asset licensing question is settled with the upstream authors. If a rights holder considers the existing grant not to cover the assets listed above, please open an issue and they will be removed or replaced.

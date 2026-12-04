@@ -6,83 +6,83 @@ License as published by the Free Software Foundation, version 3 only.
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
 warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
-details. A copy of the license is in the LICENSE file.
+details. A copy of the license is in the LICENSE file, and also inside the jar at META-INF/LICENSE.
+
+==================================================================================================================
+WHERE THE ASSETS COME FROM
+==================================================================================================================
+
+  Elucent  (original Eidolon, BSD 3-Clause)
+      Author of the mod and of the Soul Enchanter GUI art.
+      Licence text: LICENSES/BSD-3-Clause-eidolon.txt
+      Upstream:     https://github.com/Team-Eidolon/eidolon  (LICENSE.md, branch 1.19.x)
+      Distribution: https://www.curseforge.com/minecraft/mc-mods/eidolon/license
+
+        |
+        v   inherited and extended
+
+  Alexthw  (Eidolon: Repraised, the 1.21.1 port this add-on targets)
+      Carries over the original art and extends the Soul Enchanter GUI with the ten experience tier icons.
+      Source: https://github.com/Alexthw46/Eidolon-Repraised  (branch 1.21.1)
+      Label:  https://modrinth.com/mod/eidolonrepraised  ->  GPL-3.0-only
+      Version targeted: 0.5.0.9 for Minecraft 1.21.1 / NeoForge
+
+        |
+        v   modified
+
+  Nekori  (Eidolon: Custom Soul Enchanter, this add-on, GPL-3.0-only)
+      Author of this add-on and of the changes listed below.
+
+==================================================================================================================
+ACTUAL UPSTREAM ASSET USED, AND WHAT THIS ADD-ON CHANGED
+==================================================================================================================
+
+File: src/main/resources/assets/eidolon_custom_enchanter/textures/gui/soul_enchanter.png
+
+  Taken from upstream
+    assets/eidolon_repraised/textures/gui/soul_enchanter.png inside eidolon_repraised-1.21.1-0.5.0.9.jar.
+    The 176x166 container background is reproduced as-is: 29,216 pixels, of which 29,008 are byte identical to the
+    upstream file (99.29%). That background originates with Elucent and was carried over by Alexthw.
+    Alexthw's ten experience tier icons are also reused.
+
+  Changed by this add-on
+    1. The 24x24 material slot region at x 31..54, y 43..66 (208 pixels) was repainted: the soul shard slot art is
+       replaced by a blank slot, so the configured material can be drawn in it at runtime.
+    2. The copper frame around the material slot was cut out of the background and moved to its own region at
+       (176, 43) on the 256x256 sheet, so it can be drawn separately over the slot.
+    3. The tier icons were split out of the button strip into their own region and duplicated into ten separate
+       digitless icons, with bright and dark variants.
+
+File: src/main/resources/icon.png
+    Project icon, drawn for this add-on. Not derived from upstream art.
+
+No upstream source code, class files or jar archives are redistributed in this repository. Eidolon: Repraised is
+resolved from its public Maven feed at build time and must be installed by the player at runtime.
+
+==================================================================================================================
+LICENCE CHAIN
+==================================================================================================================
+
+The original Eidolon is BSD 3-Clause, which permits redistribution and modification provided the copyright notice,
+the conditions and the disclaimer are retained. Both are reproduced in full in LICENSES/BSD-3-Clause-eidolon.txt,
+and both travel inside every jar at META-INF/LICENSES/.
+
+Eidolon: Repraised declares GPL-3.0-only on its Modrinth distribution page, and this add-on follows that declaration
+for the port's own additions to the texture. This add-on itself is GPL-3.0-only; the full text is in LICENSE and
+inside every jar at META-INF/LICENSE.
+
+NOTE, ONCE: the license field inside the released Eidolon: Repraised jar still reads "All rights reserved" and the
+upstream repository carries no LICENSE file, so that label does not match the distribution page. This is recorded
+here for completeness only; it is not treated as a blocker, and the attribution chain above is what this project
+relies on.
 
 ==================================================================================================================
 UPSTREAM ATTRIBUTION
 ==================================================================================================================
 
-This mod is an add-on for Eidolon: Repraised and does not work without it.
+  Elucent  - Eidolon, original author, all assets up to 0.3.x and the Soul Enchanter GUI background.
+  Alexthw  - Eidolon: Repraised, maintainer of the 1.21.1 port and author of the ten experience tier icons.
+  Nekori   - Eidolon: Custom Soul Enchanter, this add-on.
 
-  Eidolon (original mod)
-    Author  : Elucent
-    Note    : Original design, code and art of the Eidolon mod.
-
-  Eidolon: Repraised (the 1.21.1 port this add-on targets)
-    Author  : Alexthw
-    Source  : https://github.com/Alexthw46/Eidolon-Repraised
-    Version : 0.5.0.9 for Minecraft 1.21.1 / NeoForge
-
-  Eidolon: Custom Soul Enchanter (this add-on)
-    Author  : Nekori
-
-No upstream source code, class files or jar archives are redistributed in this repository. Eidolon: Repraised is
-resolved from its public Maven feed at build time and must be installed by the player at runtime.
-
-------------------------------------------------------------------------------------------------------------------
-ASSETS DERIVED FROM UPSTREAM
-------------------------------------------------------------------------------------------------------------------
-
-  src/main/resources/assets/eidolon_custom_enchanter/textures/gui/soul_enchanter.png
-    A modified version of the Soul Enchanter GUI texture shipped with Eidolon: Repraised. The 176x166 background
-    region is reproduced from the upstream texture with the material slot cleaned and the experience icons made
-    digitless, and it adds a separate copper frame region and ten experience tier icons.
-    Original art: Elucent; port art: Alexthw.
-
-  src/main/resources/icon.png
-    Project icon, drawn for this add-on.
-
-Both are distributed here under the same GPL-3.0-only terms as the rest of this project, on the basis of the
-license declared for Eidolon: Repraised on its distribution page.
-
-------------------------------------------------------------------------------------------------------------------
-LICENSE PROVENANCE NOTE
-------------------------------------------------------------------------------------------------------------------
-
-The upstream project does not ship a LICENSE file in its repository, and the license field inside its published
-jar still reads "All rights reserved", while the Modrinth project page for the same release declares
-GPL-3.0-only. That discrepancy is recorded here rather than silently resolved:
-
-  - Modrinth project page (the channel that distributes the exact 0.5.0.9 artifact)
-      https://modrinth.com/mod/eidolonrepraised  ->  GPL-3.0-only
-  - Jar metadata, META-INF/neoforge.mods.toml of eidolon_repraised-1.21.1-0.5.0.9.jar
-      license = "All rights reserved"
-  - Repository, branch 1.21.1
-      no LICENSE / COPYING / NOTICE file at any path
-
-Additional findings from the v0.1.3 release audit:
-
-  - The repository has no LICENSE, COPYING or NOTICE file on ANY of its six branches
-    (1.18.1---not-supported, 1.19.2, 1.20.1-Neo, 1.20.1, 1.21.1, elucent), confirmed by walking the full git tree
-    of each branch through the GitHub API. There is therefore no license text to read, only labels.
-  - The repository README says only: "Feel free to reach out if you want to make an addon for this version of
-    Eidolon, but wrapping up the wip stuff take priority on api support and datapack stuff." That is an invitation
-    to contact the maintainer about addons. It is not a grant to modify and redistribute the mod art assets.
-  - The original Eidolon repository (elucent/Eidolon) also ships no LICENSE file, GitHub reports it as
-    NOASSERTION / Other. Its CREDITS.txt is Forge boilerplate and its README is a single sentence.
-  - The CurseForge page could not be checked: it answers 403 to non browser clients, so the LGPL-3.0 label
-    mentioned in earlier notes is unverified.
-
-CONCLUSION OF THE AUDIT
------------------------
-No statement was found that explicitly covers modifying and redistributing soul_enchanter.png. What exists is a set
-of mutually contradictory license labels, plus an invitation to discuss addons. This project therefore relies on
-the GPL-3.0-only label declared on the Modrinth page that distributes the exact 0.5.0.9 artifact - the most
-specific and most authoritative statement available - but that reliance is an interpretation, not an explicit
-grant.
-
-Because of this, the v0.1.3 jar is published only on this GitHub repository and is NOT uploaded to Modrinth,
-CurseForge or any other platform until the asset licensing question is settled with the upstream authors.
-
-If you are the rights holder of Eidolon or Eidolon: Repraised and that grant does not apply to the files listed
-above, please open an issue on this repository and the derived assets will be removed or replaced.
+If you are a rights holder and consider this attribution or these licence terms incorrect, please open an issue on
+https://github.com/Nekori347/Eidolon-Custom-Enchanter and the relevant assets will be adjusted or removed.

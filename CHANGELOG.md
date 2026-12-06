@@ -2,6 +2,22 @@
 
 本文件记录每个已交付版本的功能变化。每次独立交付递增补丁版本号（0.1.x）。
 
+## 0.1.5 - 2026-12-06
+
+### 中文
+
+- 修复自定义配方的核心九宫格外沿整行或整列留空时无法合成的问题；外围四格的摆放位置不变。
+- 核心九格或外围四格全部留空时，保留数据包加载的配方。
+- 玩家加入时直接同步现有配方，不再重复重建；启动和 `/reload` 仍会应用配置，并保留灵歌附魔台配方的原匹配顺序。
+- 修复关闭服务器时的配置读取错误。
+
+### English
+
+- Fixed custom recipes failing to craft when an entire row or column along the edge of the core grid is empty. The four outer ingredient positions are unchanged.
+- If all nine core slots or all four outer slots are empty, the recipe loaded from the datapack is kept.
+- Joining players receive the existing recipe without rebuilding it. The configured recipe is still applied at startup and on `/reload`, keeping its original matching order.
+- Fixed a configuration error when stopping the server.
+
 ## v0.1.4
 
 ### 简体中文

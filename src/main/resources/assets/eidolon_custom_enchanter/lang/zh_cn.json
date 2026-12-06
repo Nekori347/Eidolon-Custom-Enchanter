@@ -66,6 +66,7 @@
   "config.eidolon_custom_enchanter.error.material_missing": "material.item 指向不存在的物品：%s",
   "config.eidolon_custom_enchanter.error.material_stack": "material.maxCost（%d）超过材料物品的实际单槽堆叠上限（%d）",
   "config.eidolon_custom_enchanter.error.multiplier": "experience.costMultiplier 必须大于 0，当前为 %s",
+  "config.eidolon_custom_enchanter.error.recipe_core_empty": "灵歌附魔台配方至少需要一个核心材料槽。",
   "config.eidolon_custom_enchanter.error.recipe_outer_empty": "灵歌附魔台配方至少需要一个外围材料槽。",
   "config.eidolon_custom_enchanter.error.recipe_item": "recipe.%s 指向不存在的物品：%s"
 }

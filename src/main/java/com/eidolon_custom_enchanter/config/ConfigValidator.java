@@ -49,6 +49,11 @@ public final class ConfigValidator {
                     cfg.experienceMultiplier.get());
         }
 
+        if (!hasCoreIngredient()) {
+            problems("config.eidolon_custom_enchanter.error.recipe_core_empty",
+                    "The Soul Enchanter recipe needs at least one core ingredient.");
+        }
+
         if (!hasOuterReagent()) {
             problems("config.eidolon_custom_enchanter.error.recipe_outer_empty",
                     "The Soul Enchanter recipe needs at least one outer reagent, but outerTop, outerRight, "
@@ -87,10 +92,17 @@ public final class ConfigValidator {
                 return false;
             }
         }
-        return hasOuterReagent();
+        return hasCoreIngredient() && hasOuterReagent();
     }
 
     /** @return whether at least one of the four outer ring slots names a non empty item. */
+    private static boolean hasCoreIngredient() {
+        EcConfig cfg = EcConfig.INSTANCE;
+        return !(cfg.topLeft.get().isEmpty() && cfg.topCenter.get().isEmpty() && cfg.topRight.get().isEmpty()
+                && cfg.middleLeft.get().isEmpty() && cfg.middleCenter.get().isEmpty() && cfg.middleRight.get().isEmpty()
+                && cfg.bottomLeft.get().isEmpty() && cfg.bottomCenter.get().isEmpty() && cfg.bottomRight.get().isEmpty());
+    }
+
     private static boolean hasOuterReagent() {
         EcConfig cfg = EcConfig.INSTANCE;
         return !(cfg.outerTop.get().isEmpty() && cfg.outerRight.get().isEmpty()

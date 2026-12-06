@@ -184,8 +184,10 @@ public final class EcConfig {
                 "The core is the 3x3 grid; the outer ring is the four slots around it, in the fixed order top, right, bottom, left.",
                 "任意槽位填空字符串表示该格不要求物品。",
                 "An empty string means the slot is not required.",
-                "外围四格至少要保留一种材料，否则配方不会被生成，幻梦原配方保留并在日志中报错。",
-                "At least one outer slot must stay filled, otherwise the recipe is not rebuilt, the Eidolon recipe stays and an error is logged.")
+                "核心和外围各至少填写一个材料。核心四周的空白行列按原版有序配方处理，外围槽位不移动。",
+                "Use at least one ingredient in both the core and outer ring. Empty rows and columns at the edges of the core are trimmed like a vanilla shaped recipe. Outer slots stay fixed.",
+                "配方无效时保留数据包加载的配方，并在日志中报错。",
+                "If the recipe is invalid, the datapack recipe is kept and an error is logged.")
                 .translation("eidolon_custom_enchanter.configuration.section.recipe")
                 .push("recipe");
 

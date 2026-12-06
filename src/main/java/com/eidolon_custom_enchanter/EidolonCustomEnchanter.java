@@ -55,13 +55,17 @@ public final class EidolonCustomEnchanter {
     }
 
     private void onConfigLoad(ModConfigEvent event) {
-        if (event.getConfig().getSpec() == EcConfig.SPEC) {
+        if ((event instanceof ModConfigEvent.Loading || event instanceof ModConfigEvent.Reloading)
+                && event.getConfig().getSpec() == EcConfig.SPEC) {
             ConfigValidator.validate();
         }
     }
 
     private void onDatapackSync(OnDatapackSyncEvent event) {
-        SoulEnchanterRecipeInjector.inject(event.getPlayerList().getServer().getRecipeManager());
+        // A single-player sync is a join: send the recipe already installed at startup or reload.
+        if (event.getPlayer() == null) {
+            SoulEnchanterRecipeInjector.inject(event.getPlayerList().getServer().getRecipeManager());
+        }
     }
 
     private void onServerStarted(ServerStartedEvent event) {

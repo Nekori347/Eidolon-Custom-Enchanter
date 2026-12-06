@@ -66,6 +66,7 @@
   "config.eidolon_custom_enchanter.error.material_missing": "material.item names an item that does not exist: %s",
   "config.eidolon_custom_enchanter.error.material_stack": "material.maxCost (%d) is larger than the stack size of the material item (%d)",
   "config.eidolon_custom_enchanter.error.multiplier": "experience.costMultiplier must be greater than zero, got %s",
+  "config.eidolon_custom_enchanter.error.recipe_core_empty": "The Soul Enchanter recipe needs at least one core ingredient.",
   "config.eidolon_custom_enchanter.error.recipe_outer_empty": "The Soul Enchanter recipe needs at least one outer reagent.",
   "config.eidolon_custom_enchanter.error.recipe_item": "recipe.%s names an item that does not exist: %s"
 }
